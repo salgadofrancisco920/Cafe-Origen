@@ -62,6 +62,84 @@ function ventasPorCiudad(ventas, ciudad) {
     return total;
 }
 
+function totalVendidoM(ventas) {
+    return ventas
+        .filter(v => v.cantidad > 0)
+        .map(v => valorVenta(v))
+        .reduce((total, valor) => total + valor, 0);
+}
+
+function unidadesVendidasM(ventas) {
+    return ventas
+        .filter(v => v.cantidad > 0)
+        .map(v => v.cantidad)
+        .reduce((total, cantidad) => total + cantidad, 0);
+}
+
+function ventasPorCiudadM(ventas, ciudad) {
+    return ventas
+        .filter(v => v.cantidad > 0)
+        .filter(v => v.ciudad.trim().toLowerCase() === ciudad.trim().toLowerCase())
+        .map(v => valorVenta(v))
+        .reduce((total, valor) => total + valor, 0);
+}
+
+function totalPorCiudad(ventas) {
+    const ciudades = {};
+
+    for (const v of ventas) {
+        if (v.cantidad > 0) {
+            const ciudad = v.ciudad.trim().toLowerCase();
+
+            if (ciudades[ciudad] === undefined) {
+                ciudades[ciudad] = 0;
+            }
+
+            ciudades[ciudad] = ciudades[ciudad] + valorVenta(v);
+        }
+    }
+
+    return ciudades;
+}
+
+function unidadesPorProducto(ventas) {
+    const productos = {};
+
+    for (const v of ventas) {
+        if (v.cantidad > 0) {
+            if (productos[v.producto] === undefined) {
+                productos[v.producto] = 0;
+            }
+
+            productos[v.producto] = productos[v.producto] + v.cantidad;
+        }
+    }
+
+    return productos;
+}
+
+function topProductosPorValor(ventas, k) {
+    const productos = {};
+
+    for (const v of ventas) {
+        if (v.cantidad > 0) {
+            if (productos[v.producto] === undefined) {
+                productos[v.producto] = 0;
+            }
+
+            productos[v.producto] = productos[v.producto] + valorVenta(v);
+        }
+    }
+
+    const lista = Object.entries(productos);
+
+    return [...lista]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, k);
+}
+
+
+
 console.log("Total vendido:", totalVendido(ventas));
 console.log("Unidades vendidas:", unidadesVendidas(ventas));
 console.log("Venta mayor:", ventaMayor(ventas));
@@ -92,5 +170,11 @@ module.exports = {
     unidadesVendidas,
     ventaMayor,
     ticketPromedio,
-    ventasPorCiudad
+    ventasPorCiudad,
+    totalVendidoM,
+    unidadesVendidasM,
+    ventasPorCiudadM,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor
 };

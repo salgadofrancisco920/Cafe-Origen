@@ -1,6 +1,6 @@
 # Registro Bitacora
 ## Dia 1
-#### MiniReto 1
+### MiniReto 1
 ## Glosario de Javascript
 
 * **length:** Propiedad que indica cuántos elementos tiene un arreglo ([]) o cuántos caracteres tiene un texto (""). Por ejemplo, ventas.length vale 12 en la muestra inicial.
@@ -36,7 +36,7 @@ Errores encontrados en los datos que hay que limpiar antes de sacar cuentas:
 3. **Revisar códigos (Cliente):** Asegurar que cada venta tenga un código válido y sin errores de formato antes de agrupar compras por cliente.
 
 ---
-#### MiniReto 2
+### MiniReto 2
 
 **valorVenta** empieza sin sumar nada solo multiplica cantidad por precio de una venta y lo devuelve
 
@@ -83,3 +83,72 @@ precio de 42000. Al multiplicarlos obtenemos 84000.
 
 Las funciones devolvieron los resultados esperados
 sin presentar errores.
+
+---
+
+### Minirreto 3
+
+#### Métodos de arreglos
+
+- filter: selecciona las ventas que cumplen una condicion.
+- map: transforma los elementos de un arreglo.
+- reduce: acumula los valores y devuelve un resultado.
+- sort: ordena los elementos.
+- slice: selecciona una parte del arreglo.
+- Object.entries: convierte las propiedades de un objeto en un arreglo.
+- Spread (...): permite crear una copia de un arreglo.
+
+#### Preguntas sobre las funciones
+
+| Funcion | Que recorro | Que filtro | Que transformo | Que acumulo | Como agrupo |
+|---|---|---|---|---|---|
+| totalVendidoM | Ventas | Cantidades positivas | Valor de venta | Dinero | No agrupa |
+| unidadesVendidasM | Ventas | Cantidades positivas | Cantidad | Unidades | No agrupa |
+| ventasPorCiudadM | Ventas | Cantidad y ciudad | Valor de venta | Dinero | Por ciudad buscada |
+| totalPorCiudad | Ventas | Cantidades positivas | Nombre de ciudad | Dinero | Por ciudad |
+| unidadesPorProducto | Ventas | Cantidades positivas | No aplica | Unidades | Por producto |
+| topProductosPorValor | Ventas | Cantidades positivas | Objeto a arreglo | Dinero | Por producto |
+
+#### Decisiones
+
+Se utilizaron metodos de arreglos para obtener los mismos
+resultados que las funciones con ciclos.
+
+Se normalizaron los nombres de las ciudades utilizando
+trim y toLowerCase para evitar grupos duplicados.
+
+Se utilizo spread antes de ordenar para no modificar
+el arreglo que se esta ordenando.
+
+---
+
+### Minirreto 4
+
+#### Reporte de ventas v0.1
+
+Se integraron las funciones de analitica.js en un
+archivo reporte.js para mostrar los resultados de
+las ventas de Cafe Origen.
+
+Se utilizo toLocaleString para mostrar los valores
+en pesos colombianos.
+
+#### Registro de depuracion
+
+##### Error 1: Ciudad duplicada
+
+- Sintoma: Bogota aparece dos veces.
+- Entrada: Ventas con diferencias en los nombres de ciudad.
+- Hipotesis: Los textos tienen espacios o diferencias entre mayusculas y minusculas.
+- Prueba: Revisar la agrupacion de ciudades en verificar.js.
+- Causa: Los textos con diferentes formatos se pueden interpretar como ciudades distintas.
+- Correccion: Utilizar trim y toLowerCase antes de agrupar.
+
+##### Error 2: Promedio NaN
+
+- Sintoma: El promedio de un dia sin ventas puede dar NaN.
+- Entrada: Un arreglo vacio.
+- Hipotesis: Se esta dividiendo cero entre cero.
+- Prueba: Ejecutar el reporte de una fecha sin ventas.
+- Causa: No existen ventas para calcular el promedio.
+- Correccion: Retornar cero cuando el contador de ventas es cero.

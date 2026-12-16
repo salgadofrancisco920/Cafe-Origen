@@ -138,8 +138,12 @@ function topProductosPorValor(ventas, k) {
         .slice(0, k);
 }
 
+function ventasDelDia(ventas, fecha) {
+    return ventas.filter(v => v.fecha === fecha);
+}
 
 
+if (require.main === module) {
 console.log("Total vendido:", totalVendido(ventas));
 console.log("Unidades vendidas:", unidadesVendidas(ventas));
 console.log("Venta mayor:", ventaMayor(ventas));
@@ -163,6 +167,7 @@ console.log(unidadesVendidas(unaVenta));
 console.log(ventaMayor(unaVenta));
 console.log(ticketPromedio(unaVenta));
 console.log(ventasPorCiudad(unaVenta, ventas[0].ciudad));
+}
 
 module.exports = {
     valorVenta,
@@ -176,5 +181,6 @@ module.exports = {
     ventasPorCiudadM,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    ventasDelDia
 };

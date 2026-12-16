@@ -26,7 +26,7 @@
 | producto | string | Nombre del producto vendido. |
 | ciudad | string | Ciudad donde se realizó la venta. |
 | cantidad | number | Cantidad de unidades vendidas. |
-
+| precio | number | Precio unitario del producto. |
 ---
 ## 4. Casos Borde y Reglas de Limpieza
 Errores encontrados en los datos que hay que limpiar antes de sacar cuentas:
@@ -58,3 +58,28 @@ en **ticketPromedio:** si hay dos ventas buenas de 10 y 20 suman 30 dividido ent
 **si la lista esta vacia:**
 los totales y el promedio dan cero para no sacar error ni raro y ventaMayor da vacio porque no hay ninguna venta para mostrar
 
+### Resultados de las pruebas
+
+- Total vendido: $985.000.
+- Unidades vendidas: 21.
+- Venta mayor: $168.000.
+- Ticket promedio: $89.545.
+- Ventas en Medellin: $356.000.
+
+### Observaciones
+
+La ciudad Medellin está escrita sin tilde en los datos
+originales. Por eso, al buscar Medellín con tilde,
+el resultado es cero.
+
+Las pruebas con el arreglo vacío fueron exitosas.
+Los totales y el promedio devuelven 0 y la función
+ventaMayor devuelve null.
+
+### Prueba con una sola venta
+
+La primera venta tiene una cantidad de 2 y un
+precio de 42000. Al multiplicarlos obtenemos 84000.
+
+Las funciones devolvieron los resultados esperados
+sin presentar errores.

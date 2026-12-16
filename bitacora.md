@@ -1,7 +1,7 @@
 # Registro Bitacora
 ## Dia 1
 #### MiniReto 1
-## Dicionario de datos
+## Glosario de Javascript
 
 * **length:** Propiedad que indica cuántos elementos tiene un arreglo ([]) o cuántos caracteres tiene un texto (""). Por ejemplo, ventas.length vale 12 en la muestra inicial.
 * **module.exports:** Es la "puerta de salida" de un archivo en Node.js. Sirve para exportar funciones o datos desde un archivo hacia otro del proyecto.
@@ -16,6 +16,17 @@
 * **: (Dos puntos):** Dentro de un objeto ({}), separa el nombre de una propiedad de su valor (ej. cantidad: 5).
 * **; (Punto y coma):** Marca el final de una instrucción o sentencia en JavaScript para indicar dónde termina una línea de código.
 
+### Diccionario de datos
+
+| Campo | Tipo de dato | Descripción |
+|---|---|---|
+| id | number | Identificador de la venta. |
+| fecha | string | Fecha de la venta. |
+| cliente | string | Código del cliente. |
+| producto | string | Nombre del producto vendido. |
+| ciudad | string | Ciudad donde se realizó la venta. |
+| cantidad | number | Cantidad de unidades vendidas. |
+
 ---
 ## 4. Casos Borde y Reglas de Limpieza
 Errores encontrados en los datos que hay que limpiar antes de sacar cuentas:
@@ -24,7 +35,7 @@ Errores encontrados en los datos que hay que limpiar antes de sacar cuentas:
 2. **Filtrar números malos (cantidad):** Ignorar o separar las filas donde la cantidad esté vacía, sea 0 o sea un número negativo, porque dañan la suma total.
 3. **Revisar códigos (Cliente):** Asegurar que cada venta tenga un código válido y sin errores de formato antes de agrupar compras por cliente.
 
-
+---
 #### MiniReto 2
 
 **valorVenta** empieza sin sumar nada solo multiplica cantidad por precio de una venta y lo devuelve

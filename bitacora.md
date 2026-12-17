@@ -254,3 +254,17 @@ La clasificación considera el peor caso. En las funciones que agrupan por ciuda
 ### Decisión final
 
 Dejaría totalCiudadDirecto en el motor porque devuelve el mismo resultado utilizando un solo recorrido y sin crear arreglos intermedios. Aunque la versión encadenada es legible, la directa aprovecha mejor los recursos del servidor.
+
+
+## Minireto 8 - Informe de rendimiento
+
+- Clasificación de funciones según su complejidad temporal y espacial.
+- Medición con 10000 ventas.
+- Método cadena: 3.002 ms.
+- Método directo: 0.405 ms.
+- Reducción del tiempo de ejecución: 86.51 %.
+- Proyección para 1000000 de ventas.
+- Identificación de clientesRecurrentes como prioridad de optimización.
+- Revisión por un compañero: no realizada.
+
+Se documentaron los resultados, riesgos y posibles mejoras en RENDIMIENTO.md.

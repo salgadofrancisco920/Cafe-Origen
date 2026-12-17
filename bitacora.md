@@ -178,3 +178,34 @@ Concluyo que acceder directamente a un elemento de un arreglo requiere menos ope
 | 10000 | 10000 | 10000 | 10000 | 1 |
 | 100000 | 100000 | 100000 | 100000 | 1 |
 | Complejidad Big O | O(n) | O(n) | O(n) | O(1) |
+
+## Minirreto 6 — El reporte que se volvió lento
+
+### Tabla de rendimiento
+
+| Cantidad de ventas | Tiempo | Comparaciones |
+|---:|---:|---:|
+| 1000 | 6.973 ms | 499500 |
+| 2000 | 22.18 ms | 1999000 |
+| 4000 | 74.909 ms | 7998000 |
+| 8000 | 308.21 ms | 31996000 |
+| 16000 | 1123 ms | 127992000 |
+
+### Análisis de complejidad
+
+La función clientesRecurrentes utiliza dos ciclos anidados. Al duplicar la cantidad de ventas, el número de comparaciones crece aproximadamente cuatro veces.
+
+Los ciclos presentan una complejidad O(n²), aunque el método includes puede añadir operaciones adicionales.
+
+### Estimación de tiempos
+
+Tomando como referencia el comportamiento cuadrático y la medición de 16000 ventas:
+
+- 100000 ventas: aproximadamente 43.87 segundos.
+- 1000000 de ventas: aproximadamente 73.11 minutos.
+
+Estos tiempos son estimaciones, no mediciones reales.
+
+### Diagnóstico
+
+El reporte se vuelve lento porque compara cada venta con las demás. A medida que aumenta la cantidad de datos, el tiempo de espera crece considerablemente, afectando la experiencia del cliente.

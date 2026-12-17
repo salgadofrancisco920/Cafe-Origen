@@ -37,3 +37,15 @@ for (const n of tamanos) {
 }
 
 console.table(resultados);
+
+const { clientesRecurrentes } = require("./analitica");
+
+const tamanosRecurrentes = [1000, 2000, 4000, 8000, 16000];
+
+for (const n of tamanosRecurrentes) {
+    const ventas = generarVentas(n);
+
+    console.time("Ventas " + n);
+    clientesRecurrentes(ventas);
+    console.timeEnd("Ventas " + n);
+}

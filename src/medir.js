@@ -49,3 +49,17 @@ for (const n of tamanosRecurrentes) {
     clientesRecurrentes(ventas);
     console.timeEnd("Ventas " + n);
 }
+
+const {
+    totalCiudadCadena,
+    totalCiudadDirecto
+} = require("./analitica");
+
+const ventasPrueba = generarVentas(10000);
+
+const resultadoCadena = totalCiudadCadena(ventasPrueba, "Medellin");
+const resultadoDirecto = totalCiudadDirecto(ventasPrueba, "Medellin");
+
+console.log("Resultado cadena:", resultadoCadena);
+console.log("Resultado directo:", resultadoDirecto);
+console.log("Son iguales:", resultadoCadena === resultadoDirecto);

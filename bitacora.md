@@ -209,3 +209,48 @@ Estos tiempos son estimaciones, no mediciones reales.
 ### Diagnóstico
 
 El reporte se vuelve lento porque compara cada venta con las demás. A medida que aumenta la cantidad de datos, el tiempo de espera crece considerablemente, afectando la experiencia del cliente.
+
+
+## Minirreto 7 — Tiempo, memoria y cadenas de métodos
+
+Se comprobó con 10000 ventas que ambas funciones devuelven el mismo resultado. La comparación retornó true.
+
+### Comparación de recursos
+
+| Característica | totalCiudadCadena | totalCiudadDirecto |
+|---|---|---|
+| Etapas de recorrido | 4 | 1 |
+| Arreglos intermedios | 3 | 0 |
+| Complejidad temporal | O(n) | O(n) |
+| Complejidad espacial | O(n) | O(1) |
+
+Ambas funciones tienen complejidad temporal O(n), porque en Big O se eliminan las constantes. Sin embargo, la versión directa realiza menos recorridos y consume menos memoria.
+
+### Clasificación de complejidad espacial
+
+| Función | Complejidad auxiliar |
+|---|---|
+| valorVenta | O(1) |
+| totalVendido | O(1) |
+| unidadesVendidas | O(1) |
+| ventaMayor | O(1) |
+| ticketPromedio | O(1) |
+| ventasPorCiudad | O(1) |
+| totalVendidoM | O(n) |
+| unidadesVendidasM | O(n) |
+| ventasPorCiudadM | O(n) |
+| totalPorCiudad | O(n) |
+| unidadesPorProducto | O(n) |
+| topProductosPorValor | O(n) |
+| ventasDelDia | O(n) |
+| generarVentas | O(n) incluyendo su resultado |
+| primeraVenta | O(1) |
+| clientesRecurrentes | O(n) |
+| totalCiudadCadena | O(n) |
+| totalCiudadDirecto | O(1) |
+
+La clasificación considera el peor caso. En las funciones que agrupan por ciudad o producto, la memoria depende de la cantidad de elementos distintos. Si estos son fijos, su espacio es O(1).
+
+### Decisión final
+
+Dejaría totalCiudadDirecto en el motor porque devuelve el mismo resultado utilizando un solo recorrido y sin crear arreglos intermedios. Aunque la versión encadenada es legible, la directa aprovecha mejor los recursos del servidor.

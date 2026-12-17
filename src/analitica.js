@@ -4,9 +4,10 @@ function valorVenta(v) {
     return v.cantidad * v.precio;
 }
 
-function totalVendido(ventas) {
+function totalVendido(ventas, contador = { operaciones: 0 }) {
     let total = 0;
     for (const v of ventas) {
+        contador.operaciones++;
         if (v.cantidad > 0) {
             total += valorVenta(v);
         }
@@ -24,9 +25,10 @@ function unidadesVendidas(ventas) {
     return total;
 }   
 
-function ventaMayor(ventas) {
+function ventaMayor(ventas, contador = { operaciones: 0 }) {
     let mayor = null;
     for (const v of ventas) {
+        contador.operaciones++;
         if (v.cantidad > 0) {
             if (mayor === null || valorVenta(v) > valorVenta(mayor)) {
                 mayor = v;
@@ -84,10 +86,11 @@ function ventasPorCiudadM(ventas, ciudad) {
         .reduce((total, valor) => total + valor, 0);
 }
 
-function totalPorCiudad(ventas) {
+function totalPorCiudad(ventas, contador = { operaciones: 0 }) {
     const ciudades = {};
 
     for (const v of ventas) {
+        contador.operaciones++;
         if (v.cantidad > 0) {
             const ciudad = v.ciudad.trim().toLowerCase();
 

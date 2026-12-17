@@ -152,3 +152,29 @@ en pesos colombianos.
 - Prueba: Ejecutar el reporte de una fecha sin ventas.
 - Causa: No existen ventas para calcular el promedio.
 - Correccion: Retornar cero cuando el contador de ventas es cero.
+
+## Día 2 — Minirreto 5
+
+### Predicciones de rendimiento
+
+Antes de realizar las mediciones, considero que si la cantidad de ventas se multiplica por 10, el número de operaciones de las funciones `totalVendido`, `ventaMayor` y `totalPorCiudad` también se multiplicará por 10, porque cada función recorre todas las ventas una vez.
+
+En cambio, una función que solamente consulta el primer elemento del arreglo mantendrá una cantidad constante de operaciones, sin importar el tamaño de los datos.
+
+### Análisis de resultados
+
+Las mediciones coincidieron con las predicciones iniciales. Al multiplicar por 10 la cantidad de ventas, las operaciones de las tres funciones también se multiplicaron por 10, demostrando una complejidad O(n).
+
+La función primeraVenta mantuvo una sola operación independientemente de la cantidad de ventas, demostrando una complejidad O(1).
+
+Concluyo que acceder directamente a un elemento de un arreglo requiere menos operaciones que recorrerlo completamente.
+
+### Tabla de operaciones
+
+| Cantidad de ventas (n) | totalVendido | ventaMayor | totalPorCiudad | primeraVenta |
+|---:|---:|---:|---:|---:|
+| 100 | 100 | 100 | 100 | 1 |
+| 1000 | 1000 | 1000 | 1000 | 1 |
+| 10000 | 10000 | 10000 | 10000 | 1 |
+| 100000 | 100000 | 100000 | 100000 | 1 |
+| Complejidad Big O | O(n) | O(n) | O(n) | O(1) |

@@ -556,6 +556,20 @@ instrucciones de ejecución y resultados de rendimiento.
 Los resultados corresponden a mediciones reales
 realizadas durante el desarrollo.
 
+## Verificación final del lanzamiento
+
+Se verificó el funcionamiento de Café Origen v1.0
+desde un clon limpio del repositorio.
+
+El reporte procesó 100000 ventas en un tiempo
+completo de 0.718 segundos, cumpliendo el límite
+establecido de cinco segundos.
+
+Commit de lanzamiento: af18ff3.
+
+La prueba confirmó que el producto puede ejecutarse
+desde una copia independiente del repositorio.
+
 ## Reflexión final
 
 Durante el desarrollo de Café Origen aprendí que

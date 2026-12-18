@@ -312,6 +312,28 @@ El reporte final de Café Origen v1.0 incorporó nuevas funcionalidades y proces
 
 Los resultados demuestran la importancia de seleccionar estructuras de datos y algoritmos adecuados según las necesidades del problema.
 
+## 15. Verificación final desde un clon limpio
+
+Se clonó el repositorio en una carpeta independiente
+para comprobar el funcionamiento del producto.
+
+Se ejecutó el comando:
+
+time node src/reporte.js 100000
+
+| Indicador | Resultado |
+|---|---:|
+| Ventas procesadas | 100000 |
+| Tiempo interno del reporte | 192.607 ms |
+| Tiempo completo de ejecución | 0.718 s |
+| Límite establecido | 5 s |
+| Resultado | Cumplido |
+
+El tiempo completo incluye el inicio de Node.js,
+la generación de datos y la ejecución del reporte.
+
+El proyecto funcionó correctamente desde el clon limpio.
+
 ---
 
 **Café Origen — Motor de analítica v1.0**

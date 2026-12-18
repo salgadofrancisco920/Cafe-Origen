@@ -161,6 +161,42 @@ function clientesRecurrentes(ventas) {
     return recurrentes;
 }
 
+function clientesRecurrentesSet(ventas) {
+    const vistos = new Set();
+    const recurrentes = new Set();
+
+    for (const v of ventas) {
+        if (vistos.has(v.cliente)) {
+            recurrentes.add(v.cliente);
+        }
+        vistos.add(v.cliente);
+    }
+
+    return [...recurrentes];
+}
+
+function contarPorCliente(ventas) {
+    const conteo = new Map();
+
+    for (const v of ventas) {
+        conteo.set(v.cliente, (conteo.get(v.cliente) || 0) + 1);
+    }
+
+    return conteo;
+}
+
+function clientesRecurrentesMap(ventas) {
+    const recurrentes = [];
+
+    for (const [cliente, cantidad] of contarPorCliente(ventas)) {
+        if (cantidad > 1) {
+            recurrentes.push(cliente);
+        }
+    }
+
+    return recurrentes;
+}
+
 function totalCiudadCadena(ventas, ciudad) {
     return ventas
         .map(v => ({
@@ -210,6 +246,48 @@ console.log(unidadesVendidas(unaVenta));
 console.log(ventaMayor(unaVenta));
 console.log(ticketPromedio(unaVenta));
 console.log(ventasPorCiudad(unaVenta, ventas[0].ciudad));
+
+const original = clientesRecurrentes(ventas).sort();
+const versionSet = clientesRecurrentesSet(ventas).sort();
+const versionMap = clientesRecurrentesMap(ventas).sort();
+
+console.log("Original:", original);
+console.log("Set:", versionSet);
+console.log("Map:", versionMap);
+
+console.log("Original y Set:", JSON.stringify(original) === JSON.stringify(versionSet));
+console.log("Original y Map:", JSON.stringify(original) === JSON.stringify(versionMap));
+
+const { generarVentas } = require("./generador.js");
+const ventas5000 = generarVentas(5000);
+
+const original5000 = clientesRecurrentes(ventas5000).sort();
+const set5000 = clientesRecurrentesSet(ventas5000).sort();
+const map5000 = clientesRecurrentesMap(ventas5000).sort();
+
+console.log("Set con 5000:",
+    JSON.stringify(original5000) === JSON.stringify(set5000));
+
+console.log("Map con 5000:",
+    JSON.stringify(original5000) === JSON.stringify(map5000));
+
+    for (const cantidad of [1000, 10000, 100000]) {
+    const datos = generarVentas(cantidad);
+
+    console.log("Ventas:", cantidad);
+
+    console.time("Original");
+    clientesRecurrentes(datos);
+    console.timeEnd("Original");
+
+    console.time("Set");
+    clientesRecurrentesSet(datos);
+    console.timeEnd("Set");
+
+    console.time("Map");
+    clientesRecurrentesMap(datos);
+    console.timeEnd("Map");
+}
 }
 
 module.exports = {
@@ -228,5 +306,8 @@ module.exports = {
     ventasDelDia,
     clientesRecurrentes,
     totalCiudadCadena,
-    totalCiudadDirecto
+    totalCiudadDirecto,
+    clientesRecurrentesSet,
+    contarPorCliente,
+    clientesRecurrentesMap
 };

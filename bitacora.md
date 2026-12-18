@@ -268,3 +268,44 @@ Dejaría totalCiudadDirecto en el motor porque devuelve el mismo resultado utili
 - Revisión por un compañero: no realizada.
 
 Se documentaron los resultados, riesgos y posibles mejoras en RENDIMIENTO.md.
+
+
+## Minireto 9 - Clientes recurrentes en tiempo lineal
+
+- Entender: recibir un arreglo de ventas y obtener
+  los clientes que realizaron más de una compra.
+- Ejemplos: ventas vacías, clientes sin repetir
+  y clientes con varias compras.
+- Fuerza bruta: comparar las ventas mediante ciclos
+  anidados, con complejidad O(n²).
+- Optimizar: utilizar Set y Map para evitar
+  comparaciones repetidas.
+- Implementar: crear dos nuevas funciones.
+- Probar: comparar resultados y medir los tiempos.
+
+### Tabla comparativa de rendimiento
+
+| Ventas | Original | Set | Map |
+|---|---|---|---|
+| 1000 | 5.336 ms | 0.219 ms | 0.339 ms |
+| 10000 | 447.275 ms | 2.734 ms | 1.985 ms |
+| 100000 | 34332 ms | 16.251 ms | 20.088 ms |
+
+### Resultados
+
+Las tres versiones devuelven los mismos clientes
+recurrentes con los datos del Día 1 y las 5000
+ventas generadas.
+
+Las versiones Set y Map procesaron 100000 ventas
+en menos de un segundo.
+
+### Intercambio entre tiempo y memoria
+
+La versión original tiene una complejidad temporal
+O(n²). Las versiones Set y Map tienen una complejidad
+temporal promedio O(n) y utilizan memoria adicional
+O(n) para almacenar los clientes.
+
+Se utiliza más memoria para reducir el tiempo
+de ejecución y evitar comparaciones repetidas.

@@ -221,6 +221,50 @@ function totalCiudadDirecto(ventas, ciudad) {
     return total;
 }
 
+function productoEstrellaPorCiudad(ventas) {
+    const ciudades = new Map();
+    const resultado = new Map();
+
+    for (const v of ventas) {
+        const ciudad = v.ciudad.trim().toLowerCase();
+        if (!ciudades.has(ciudad)) {
+            ciudades.set(ciudad, new Map());
+        }
+
+        const productos = ciudades.get(ciudad);
+
+        productos.set(v.producto,
+            (productos.get(v.producto) || 0) + 1);
+    }
+
+    for (const [ciudad, productos] of ciudades) {
+        let estrella = null;
+        let mayor = 0;
+
+        for (const [producto, cantidad] of productos) {
+            if (cantidad > mayor) {
+                mayor = cantidad;
+                estrella = producto;
+            }
+        }
+
+        resultado.set(ciudad, estrella);
+    }
+
+    return resultado;
+}
+
+function primerClienteUnico(ventas) {
+    const conteo = contarPorCliente(ventas);
+
+    for (const v of ventas) {
+        if (conteo.get(v.cliente) === 1) {
+            return v.cliente;
+        }
+    }
+
+    return null;
+}
 
 if (require.main === module) {
 console.log("Total vendido:", totalVendido(ventas));
@@ -288,6 +332,25 @@ console.log("Map con 5000:",
     clientesRecurrentesMap(datos);
     console.timeEnd("Map");
 }
+
+console.log("Producto estrella por ciudad:",
+    productoEstrellaPorCiudad(ventas));
+
+console.log("Primer cliente unico:",
+    primerClienteUnico(ventas));
+
+    console.log("Productos sin ventas:",
+    productoEstrellaPorCiudad([]));
+
+console.log("Cliente sin ventas:",
+    primerClienteUnico([]));
+
+console.log("Prueba de empate:",
+    productoEstrellaPorCiudad([
+        { ciudad: "Cali", producto: "Cafe" },
+        { ciudad: "Cali", producto: "Taza" }
+    ]));
+
 }
 
 module.exports = {
@@ -309,5 +372,8 @@ module.exports = {
     totalCiudadDirecto,
     clientesRecurrentesSet,
     contarPorCliente,
-    clientesRecurrentesMap
+    clientesRecurrentesMap,
+    clientesRecurrentesMap,
+    productoEstrellaPorCiudad,
+    primerClienteUnico
 };

@@ -309,3 +309,71 @@ O(n) para almacenar los clientes.
 
 Se utiliza más memoria para reducir el tiempo
 de ejecución y evitar comparaciones repetidas.
+
+## Minireto 10 - Combos de regalo y frecuencias
+
+### Traza del combo de $87000 con Map
+
+| Producto | Precio | Complemento | Encontrado |
+|---|---|---|---|
+| Origen Nariño 250 g | 26000 | 61000 | No |
+| Origen Huila 500 g | 42000 | 45000 | No |
+| Origen Sierra 500 g | 45000 | 42000 | Sí |
+
+### Pruebas realizadas
+
+| Valor | Fuerza bruta | Map |
+|---|---|---|
+| 87000 | Huila + Sierra | Huila + Sierra |
+| 61000 | Nariño + Taza | Nariño + Taza |
+| 1000 | null | null |
+
+La versión por fuerza bruta tiene complejidad
+temporal O(n²) y espacial O(1).
+
+La versión optimizada con Map tiene complejidad
+temporal promedio O(n) y espacial O(n).
+
+### Producto estrella por ciudad
+
+| Ciudad | Producto estrella |
+|---|---|
+| Medellin | Origen Huila 500 g |
+| Bogota | Origen Nariño 250 g |
+| Cali | Prensa francesa |
+| Pereira | Origen Huila 500 g |
+
+Se utilizó Map para contar las apariciones de cada
+producto por ciudad.
+
+Se normalizaron las ciudades con trim() y
+toLowerCase() para evitar duplicados.
+
+En caso de empate se selecciona el producto
+que apareció primero.
+
+### Primer cliente único
+
+Resultado obtenido: C04.
+
+Se reutilizó contarPorCliente para identificar
+el primer cliente con una sola compra.
+
+### Complejidades
+
+| Funcion | Tiempo promedio | Memoria auxiliar |
+|---|---|---|
+| comboRegaloMap | O(n) | O(n) |
+| productoEstrellaPorCiudad | O(n) | O(n) |
+| primerClienteUnico | O(n) | O(n) |
+
+### Casos borde
+
+| Prueba | Resultado |
+|---|---|
+| Combo sin solución | null |
+| Producto estrella sin ventas | Map vacío |
+| Cliente único sin ventas | null |
+| Empate entre productos | Primer producto registrado |
+
+Todas las pruebas realizadas fueron correctas.

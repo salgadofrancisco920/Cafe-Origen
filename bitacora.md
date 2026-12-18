@@ -448,3 +448,141 @@ copia del arreglo de precios.
 
 Cuando k es mayor que la cantidad de dias,
 ambas funciones devuelven null.
+
+---
+
+## Minireto 12 - Analítica Café Origen v1.0: lanzamiento
+
+### Integración del reporte final
+
+Se actualizaron las funciones de reporte.js para integrar
+las optimizaciones y funcionalidades desarrolladas durante
+los miniretos anteriores.
+
+Las nuevas secciones del reporte son:
+
+- Clientes recurrentes mediante Set.
+- Producto estrella por ciudad mediante Map.
+- Combo de regalo sugerido.
+- Primer cliente con una sola compra.
+- Mejor semana de septiembre mediante ventana deslizante.
+
+Se conservaron los indicadores y reportes de la versión
+original.
+
+### Ejecución mediante parámetros
+
+Se utilizó process.argv para recibir la cantidad de
+ventas desde la terminal.
+
+El reporte puede ejecutarse con los datos originales
+o con ventas generadas.
+
+Comandos:
+
+- node src/reporte.js
+- node src/reporte.js 10000
+- node src/reporte.js 100000
+
+### Comparación de versiones
+
+Se recuperaron los archivos de la versión v0.1
+desde el commit 86650b6.
+
+Se agregó una semilla de valor 42 al generador
+para utilizar los mismos datos en ambas versiones.
+
+| Cantidad de ventas | v0.1 | v1.0 |
+|---:|---:|---:|
+| 10000 | 56.256 ms | 70.722 ms |
+| 100000 | 122.252 ms | 197.517 ms |
+
+La versión v1.0 tarda más que la versión original,
+pero incluye cinco secciones adicionales.
+
+El tiempo medido con 100000 ventas fue de
+aproximadamente 0.198 segundos, sin incluir
+la generación de los datos.
+
+Este resultado se encuentra por debajo del límite
+de cinco segundos establecido para el reporte.
+
+### Decisiones finales
+
+- Utilizar Set para identificar clientes recurrentes.
+- Utilizar Map para contar frecuencias y buscar complementos.
+- Utilizar ventana deslizante para evitar sumas repetidas.
+- Utilizar dos punteros para resolver problemas de presupuesto.
+- Conservar las funciones originales para realizar comparaciones.
+- Evitar algoritmos cuadráticos en el reporte final.
+- Utilizar una semilla para obtener datos reproducibles.
+
+### Documentación del producto
+
+Se actualizó RENDIMIENTO.md con las nuevas funciones,
+complejidades y mediciones reales.
+
+Se organizó README.md con la descripción del producto,
+objetivos, funcionalidades, estructura del proyecto,
+instrucciones de ejecución y resultados de rendimiento.
+
+---
+
+## Resumen de los 12 miniretos
+
+| Minireto | Qué construí | Estrategia aplicada |
+|---|---|---|
+| 1 | Exploración y diccionario de datos | Identificación de campos y casos borde |
+| 2 | Indicadores básicos de ventas | Ciclos, condiciones y acumuladores |
+| 3 | Agrupaciones y rankings | Map, filter, reduce y objetos |
+| 4 | Reporte comercial v0.1 | Modularización y depuración |
+| 5 | Generador de ventas y mediciones | Contadores de operaciones |
+| 6 | Diagnóstico de clientes recurrentes | Análisis de ciclos anidados y Big O |
+| 7 | Comparación de tiempo y memoria | Recorrido directo y cadenas de métodos |
+| 8 | Informe de rendimiento v0.2 | Clasificación, proyecciones y plan de optimización |
+| 9 | Clientes recurrentes optimizados | Set y Map |
+| 10 | Combos y frecuencias | Complementos y conteo mediante Map |
+| 11 | Mejor semana y presupuesto | Ventana deslizante y dos punteros |
+| 12 | Motor de analítica v1.0 | Integración, medición y documentación |
+
+## Principales resultados de optimización
+
+| Optimización | Antes | Después |
+|---|---:|---:|
+| Clientes recurrentes con 100000 ventas | 34.332 s | 16.251 ms |
+| Ingresos por ciudad con 10000 ventas | 3.002 ms | 0.405 ms |
+| Mejor semana con 100000 días | 2.612 ms | 0.695 ms |
+
+Los resultados corresponden a mediciones reales
+realizadas durante el desarrollo.
+
+## Reflexión final
+
+Durante el desarrollo de Café Origen aprendí que
+no basta con que una función entregue el resultado
+correcto. También es importante analizar cuánto
+tiempo tarda y cuánta memoria necesita.
+
+Comprendí que utilizar estructuras como Set y Map
+permite evitar comparaciones innecesarias.
+
+También aprendí que existen estrategias como la
+ventana deslizante y los dos punteros que permiten
+resolver problemas sin repetir tantas operaciones.
+
+Las mediciones me permitieron comprobar las diferencias
+entre las soluciones originales y las optimizadas.
+
+Finalmente, entendí la importancia de probar,
+documentar y organizar el código para que otra
+persona pueda utilizar el proyecto.
+
+---
+
+<p align="center">
+    <strong>Café Origen v1.0</strong>
+</p>
+
+<p align="center">
+    <em>"El éxito no es definitivo; el aprendizaje sí."</em>
+</p>

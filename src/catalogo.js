@@ -37,12 +37,44 @@ function comboRegaloMap(catalogo, valor) {
     return null;
 }
 
+function parMasCercano(precios, presupuesto) {
+    const ordenados = [...precios].sort((a, b) => a - b);
+    let izquierda = 0;
+    let derecha = ordenados.length - 1;
+    let mejorSuma = 0;
+    let mejorPar = null;
+
+    while (izquierda < derecha) {
+        const suma = ordenados[izquierda] + ordenados[derecha];
+
+        if (suma > presupuesto) {
+            derecha--;
+        } else {
+            if (mejorPar === null || suma > mejorSuma) {
+                mejorSuma = suma;
+                mejorPar = [ordenados[izquierda], ordenados[derecha]];
+            }
+
+            izquierda++;
+        }
+    }
+
+    return mejorPar;
+}
+
 if (require.main === module) {
     for (const valor of [87000, 61000, 1000]) {
         console.log("Valor:", valor);
         console.log("Original:", comboRegalo(catalogo, valor));
         console.log("Map:", comboRegaloMap(catalogo, valor));
     }
+
+    const precios = catalogo.map(p => p.precio);
+
+for (const presupuesto of [100000, 140000, 40000]) {
+    console.log("Presupuesto:", presupuesto);
+    console.log("Mejor par:", parMasCercano(precios, presupuesto));
+}
 }
 
-module.exports = { catalogo, comboRegalo, comboRegaloMap };
+module.exports = { catalogo, comboRegalo, comboRegaloMap, parMasCercano };

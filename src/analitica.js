@@ -266,6 +266,56 @@ function primerClienteUnico(ventas) {
     return null;
 }
 
+function mejorSemanaBruta(dias, k) {
+    if (k > dias.length || k <= 0) {
+        return null;
+    }
+
+    let mejorTotal = -Infinity;
+    let diaInicio = 0;
+
+    for (let i = 0; i <= dias.length - k; i++) {
+        let total = 0;
+
+        for (let j = i; j < i + k; j++) {
+            total += dias[j];
+        }
+
+        if (total > mejorTotal) {
+            mejorTotal = total;
+            diaInicio = i + 1;
+        }
+    }
+
+    return { total: mejorTotal, diaInicio };
+}
+
+function mejorSemana(dias, k) {
+    if (k > dias.length || k <= 0) {
+        return null;
+    }
+
+    let total = 0;
+
+    for (let i = 0; i < k; i++) {
+        total += dias[i];
+    }
+
+    let mejorTotal = total;
+    let diaInicio = 1;
+
+    for (let i = k; i < dias.length; i++) {
+        total = total + dias[i] - dias[i - k];
+
+        if (total > mejorTotal) {
+            mejorTotal = total;
+            diaInicio = i - k + 2;
+        }
+    }
+
+    return { total: mejorTotal, diaInicio };
+}
+
 if (require.main === module) {
 console.log("Total vendido:", totalVendido(ventas));
 console.log("Unidades vendidas:", unidadesVendidas(ventas));
@@ -351,6 +401,38 @@ console.log("Prueba de empate:",
         { ciudad: "Cali", producto: "Taza" }
     ]));
 
+    const ventasDiarias = [
+    320, 410, 280, 390, 510, 620, 700, 300, 290, 450,
+    480, 530, 610, 680, 350, 330, 420, 470, 560, 640,
+    710, 380, 360, 440, 500, 590, 650, 720, 400, 370
+];
+
+const semanaBruta = mejorSemanaBruta(ventasDiarias, 7);
+const semanaOptimizada = mejorSemana(ventasDiarias, 7);
+
+console.log("Semana fuerza bruta:", semanaBruta);
+console.log("Semana optimizada:", semanaOptimizada);
+
+console.log("Resultados iguales:",
+    JSON.stringify(semanaBruta) === JSON.stringify(semanaOptimizada));
+
+    const diasGenerados = [];
+
+for (let i = 0; i < 100000; i++) {
+    diasGenerados.push(Math.floor(Math.random() * 1000));
+}
+
+console.time("Semana bruta");
+const bruta100000 = mejorSemanaBruta(diasGenerados, 7);
+console.timeEnd("Semana bruta");
+
+console.time("Semana optimizada");
+const optimizada100000 = mejorSemana(diasGenerados, 7);
+console.timeEnd("Semana optimizada");
+
+console.log("Comparacion con 100000 dias:",
+    JSON.stringify(bruta100000) === JSON.stringify(optimizada100000));
+
 }
 
 module.exports = {
@@ -375,5 +457,7 @@ module.exports = {
     clientesRecurrentesMap,
     clientesRecurrentesMap,
     productoEstrellaPorCiudad,
-    primerClienteUnico
+    primerClienteUnico,
+    mejorSemanaBruta,
+    mejorSemana
 };

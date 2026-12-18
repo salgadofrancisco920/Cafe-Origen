@@ -377,3 +377,74 @@ el primer cliente con una sola compra.
 | Empate entre productos | Primer producto registrado |
 
 Todas las pruebas realizadas fueron correctas.
+
+## Minireto 11 - La mejor racha y el presupuesto exacto
+
+### Traza de la ventana deslizante
+
+| Ventana | Dias | Operacion | Total |
+|---|---|---|---|
+| 1 | 1 al 7 | Suma inicial | 3230 |
+| 2 | 2 al 8 | 3230 - 320 + 300 | 3210 |
+| 3 | 3 al 9 | 3210 - 410 + 290 | 3090 |
+
+### Resultado de septiembre
+
+- Dia de inicio: 24.
+- Dia final: 30.
+- Total vendido: $3670000.
+- Comparacion entre versiones: true.
+
+La fuerza bruta tiene complejidad temporal O(n*k).
+La ventana deslizante tiene complejidad temporal
+O(n), porque resta el dato que sale y suma el
+dato que entra sin repetir toda la suma.
+
+Ambas versiones utilizan memoria auxiliar O(1).
+
+
+### Rendimiento con 100000 dias
+
+| Version | Tiempo |
+|---|---|
+| Fuerza bruta | 2.612 ms |
+| Ventana deslizante | 0.695 ms |
+
+Comparacion de resultados: true.
+
+La ventana deslizante fue aproximadamente
+3.76 veces mas rapida en esta prueba.
+
+### Traza de dos punteros con presupuesto de $100000
+
+| Izquierda | Derecha | Suma | Accion |
+|---|---|---|---|
+| 18000 | 120000 | 138000 | Mover derecha |
+| 18000 | 95000 | 113000 | Mover derecha |
+| 18000 | 79000 | 97000 | Guardar y mover izquierda |
+| 26000 | 79000 | 105000 | Mover derecha |
+| 26000 | 45000 | 71000 | Mover izquierda |
+| 35000 | 45000 | 80000 | Mover izquierda |
+| 42000 | 45000 | 87000 | Mover izquierda |
+
+### Resultados de presupuestos
+
+| Presupuesto | Mejor par | Total |
+|---|---|---|
+| 100000 | 18000 + 79000 | 97000 |
+| 140000 | 45000 + 95000 | 140000 |
+| 40000 | null | Sin solucion |
+
+### Complejidad
+
+parMasCercano tiene complejidad temporal O(n log n)
+por el ordenamiento y O(n) por el recorrido
+de los dos punteros.
+
+Su complejidad espacial es O(n) debido a la
+copia del arreglo de precios.
+
+### Caso borde
+
+Cuando k es mayor que la cantidad de dias,
+ambas funciones devuelven null.

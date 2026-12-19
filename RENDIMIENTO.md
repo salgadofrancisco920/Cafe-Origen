@@ -171,7 +171,7 @@ En caso de empate se selecciona el producto que apareció primero en las ventas 
 
 ### Primer cliente único
 
-El resultado obtenido con los datos originales fue C04.
+El resultado obtenido con los datos originales fue CO4.
 
 Se reutilizó la función contarPorCliente para identificar el primer cliente que realizó una sola compra.
 

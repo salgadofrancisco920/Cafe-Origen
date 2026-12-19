@@ -150,7 +150,7 @@ function clientesRecurrentes(ventas) {
 
     for (let i = 0; i < ventas.length; i++) {
         for (let j = i + 1; j < ventas.length; j++) {
-            if (ventas[i].cliente === ventas[j].cliente) {
+if (ventas[i].cantidad > 0 && ventas[j].cantidad > 0 && ventas[i].cliente === ventas[j].cliente) {
                 if (!recurrentes.includes(ventas[i].cliente)) {
                     recurrentes.push(ventas[i].cliente);
                 }
@@ -166,6 +166,7 @@ function clientesRecurrentesSet(ventas) {
     const recurrentes = new Set();
 
     for (const v of ventas) {
+        if (!(v.cantidad > 0)) continue;
         if (vistos.has(v.cliente)) {
             recurrentes.add(v.cliente);
         }
@@ -179,6 +180,7 @@ function contarPorCliente(ventas) {
     const conteo = new Map();
 
     for (const v of ventas) {
+        if (!(v.cantidad > 0)) continue;
         conteo.set(v.cliente, (conteo.get(v.cliente) || 0) + 1);
     }
 
@@ -226,6 +228,7 @@ function productoEstrellaPorCiudad(ventas) {
     const resultado = new Map();
 
     for (const v of ventas) {
+        if (!(v.cantidad > 0)) continue;
         const ciudad = v.ciudad.trim().toLowerCase();
         if (!ciudades.has(ciudad)) {
             ciudades.set(ciudad, new Map());
@@ -258,7 +261,7 @@ function primerClienteUnico(ventas) {
     const conteo = contarPorCliente(ventas);
 
     for (const v of ventas) {
-        if (conteo.get(v.cliente) === 1) {
+            if (v.cantidad > 0 && conteo.get(v.cliente) === 1) {
             return v.cliente;
         }
     }
@@ -397,8 +400,8 @@ console.log("Cliente sin ventas:",
 
 console.log("Prueba de empate:",
     productoEstrellaPorCiudad([
-        { ciudad: "Cali", producto: "Cafe" },
-        { ciudad: "Cali", producto: "Taza" }
+        { ciudad: "Cali", producto: "Cafe", cantidad: 1 },
+        { ciudad: "Cali", producto: "Taza", cantidad: 1 }
     ]));
 
     const ventasDiarias = [

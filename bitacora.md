@@ -354,7 +354,7 @@ que apareció primero.
 
 ### Primer cliente único
 
-Resultado obtenido: C04.
+Resultado obtenido: CO4.
 
 Se reutilizó contarPorCliente para identificar
 el primer cliente con una sola compra.
@@ -569,6 +569,12 @@ Commit de lanzamiento: af18ff3.
 
 La prueba confirmó que el producto puede ejecutarse
 desde una copia independiente del repositorio.
+
+## Correcciones finales v1.0
+
+- Se corrigió el conteo de clientes y productos para ignorar ventas con cantidades no positivas.
+- Se corrigió el identificador CO4 en la documentación.
+- Se verificó el funcionamiento del reporte sin alterar los resultados originales.
 
 ## Reflexión final
 

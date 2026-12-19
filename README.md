@@ -204,7 +204,7 @@ Resultados obtenidos utilizando los datos originales:
 
 El primer cliente identificado con una sola compra en los datos originales fue:
 
-**`C04`**
+**`CO4`**
 
 ### Mejor semana de septiembre
 

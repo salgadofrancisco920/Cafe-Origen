@@ -455,7 +455,6 @@ module.exports = {
     clientesRecurrentesSet,
     contarPorCliente,
     clientesRecurrentesMap,
-    clientesRecurrentesMap,
     productoEstrellaPorCiudad,
     primerClienteUnico,
     mejorSemanaBruta,
